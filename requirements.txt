@@ -1,0 +1,6 @@
+streamlit>=1.68,<2
+google-genai>=3.11,<4
+python-dotenv>=1.2,<2
+
+# テスト用
+pytest>=9,<10

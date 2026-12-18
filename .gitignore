@@ -1,0 +1,11 @@
+.env
+.streamlit/secrets.toml
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Claude などのエージェント用ファイル(アプリ本体ではない)
+.claude/
+.agents/
+.grok/
+skills-lock.json

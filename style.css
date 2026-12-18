@@ -1,0 +1,170 @@
+/* ニューモーフィズム: 背景と同じ色の面に、左上の光と右下の影で凹凸を付ける。
+   盛り上がり = 押せるもの・まとまり / くぼみ = 入力欄・選択中 */
+:root {
+  --neu-bg: #e4e9f0;
+  --neu-light: #ffffff;
+  --neu-dark: #b9c3d2;
+  --neu-text-soft: #56617a;
+  --neu-accent: #4350c4;
+  --neu-raised: 7px 7px 16px var(--neu-dark), -7px -7px 16px var(--neu-light);
+  --neu-raised-sm: 4px 4px 9px var(--neu-dark), -4px -4px 9px var(--neu-light);
+  --neu-inset: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stSidebar"] {
+  box-shadow: 6px 0 18px var(--neu-dark);
+}
+
+/* 補足文と入力例は、薄くしすぎず読める濃さにする */
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] * {
+  color: var(--neu-text-soft);
+  opacity: 1;
+}
+
+[data-testid="stApp"] :is(input, textarea)::placeholder {
+  color: var(--neu-text-soft);
+  opacity: 1;
+}
+
+/* --- 盛り上がった面 --- */
+[data-testid="stForm"],
+[data-testid="stExpander"] details {
+  background: var(--neu-bg);
+  border: none;
+  border-radius: 22px;
+  box-shadow: var(--neu-raised);
+}
+
+[data-testid="stForm"] {
+  padding: 1.75rem;
+}
+
+[data-testid="stExpander"] summary {
+  background: transparent;
+  border-radius: 22px;
+}
+
+[data-testid="stExpanderDetails"] {
+  border: none;
+}
+
+/* --- ボタン: 押すとくぼむ --- */
+[data-testid="stApp"] :is(
+  [data-testid="stBaseButton-secondary"],
+  [data-testid="stBaseButton-secondaryFormSubmit"],
+  [data-testid="stBaseButton-primaryFormSubmit"]
+) {
+  border: none;
+  box-shadow: var(--neu-raised-sm);
+  transition: box-shadow 0.15s ease;
+}
+
+[data-testid="stApp"] :is(
+  [data-testid="stBaseButton-secondary"],
+  [data-testid="stBaseButton-secondaryFormSubmit"]
+) {
+  background: var(--neu-bg);
+}
+
+[data-testid="stApp"] :is(
+  [data-testid="stBaseButton-secondary"],
+  [data-testid="stBaseButton-secondaryFormSubmit"]
+):is(:hover, :active) {
+  color: var(--neu-accent);
+}
+
+[data-testid="stApp"] :is(
+  [data-testid="stBaseButton-secondary"],
+  [data-testid="stBaseButton-secondaryFormSubmit"]
+):active {
+  box-shadow: var(--neu-inset);
+}
+
+[data-testid="stApp"] [data-testid="stBaseButton-primaryFormSubmit"]:active {
+  box-shadow: inset 3px 3px 8px #2c368f, inset -3px -3px 8px #5b68dc;
+}
+
+/* --- くぼんだ入力欄 --- */
+[data-testid="stTextInputRootElement"],
+[data-testid="stTextAreaRootElement"],
+[data-testid="stSelectbox"] [role="group"] {
+  background: var(--neu-bg);
+  border-color: transparent;
+  box-shadow: var(--neu-inset);
+}
+
+[data-testid="stApp"] :is(input, textarea) {
+  background-color: transparent;
+}
+
+/* --- ツール選択: 選択中だけくぼむ --- */
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] {
+  gap: 0.35rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"],
+[data-testid="stSidebar"] [data-testid="stRadioGroup"],
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] :has(> [data-testid="stRadioOption"]),
+[data-testid="stSidebar"] [data-testid="stRadioOption"] {
+  width: 100%;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"] {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 14px;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover {
+  box-shadow: var(--neu-raised-sm);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(input:checked) {
+  box-shadow: var(--neu-inset);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(input:checked) p {
+  color: var(--neu-accent);
+  font-weight: 700;
+}
+
+/* 選択肢の一覧は手前に浮かせる */
+[role="listbox"] {
+  border-radius: 14px;
+  box-shadow: 6px 6px 18px var(--neu-dark);
+}
+
+/* --- 生成結果 --- */
+[data-testid="stTabPanel"]:not(:empty) {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border-radius: 22px;
+  box-shadow: var(--neu-raised);
+}
+
+[data-testid="stCode"] pre {
+  background: var(--neu-bg);
+  border-radius: 14px;
+  box-shadow: var(--neu-inset);
+}
+
+/* --- キーボード操作の位置をはっきり示す --- */
+[data-testid="stApp"] button:focus-visible,
+[data-testid="stTextInputRootElement"]:focus-within,
+[data-testid="stTextAreaRootElement"]:focus-within,
+[data-testid="stSelectbox"] [role="group"]:focus-within,
+[data-testid="stRadioOption"]:has(input:focus-visible) {
+  outline: 2px solid var(--neu-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stApp"] button {
+    transition: none;
+  }
+}

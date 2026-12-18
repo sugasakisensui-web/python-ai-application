@@ -1,0 +1,23 @@
+[server]
+# 認証がないため、このPCからだけ開けるようにする
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# style.css は明るい配色が前提なので、テーマ切り替えを含むメニューを出さない
+toolbarMode = "minimal"
+
+# 配色。凹凸の影は style.css で付ける(背景色を変えるときは両方を直す)
+[theme]
+base = "light"
+primaryColor = "#4350c4"
+backgroundColor = "#e4e9f0"
+secondaryBackgroundColor = "#e4e9f0"
+textColor = "#2f3a4a"
+baseRadius = "14px"
+
+[theme.sidebar]
+backgroundColor = "#e4e9f0"
+secondaryBackgroundColor = "#e4e9f0"
